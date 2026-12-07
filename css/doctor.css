@@ -37,3 +37,36 @@ html{direction:rtl}
   .chat{height:52vh}
 }
 @media (min-width:901px){.more-grid{grid-template-columns:repeat(3,1fr)}}
+
+
+/* UniFlow doctor portal — restrained ownership footer */
+.doctor-footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  margin:24px 0 0;
+  padding:14px 10px 8px;
+  border-top:1px solid var(--line,rgba(148,163,184,.2));
+  color:var(--muted,#64748b);
+  background:transparent;
+  font-size:12px;
+  line-height:1.7;
+  text-align:center;
+}
+.doctor-footer strong{
+  color:var(--ink,#334155);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+@media(max-width:900px){
+  .doctor-footer{
+    margin-top:20px;
+    padding:12px 8px calc(100px + env(safe-area-inset-bottom,0px));
+    gap:4px 12px;
+  }
+}
+@media(max-width:520px){
+  .doctor-footer{font-size:11px;gap:3px 8px}
+}
