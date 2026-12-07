@@ -13,11 +13,11 @@
   var hr = new Date().getHours(), GREET = hr >= 5 && hr < 12 ? 'صباح الخير' : hr >= 12 && hr < 17 ? 'طاب يومك' : 'مساء الخير';
   var MY = D.courses.filter(function (c) { return c.dr === u.name; });
   var R = function (k) { return (window.UFROSTER || {})[k] || []; };
-  var st = { k: MY[0] && MY[0].k, date: new Date().toISOString().slice(0, 10), q: '', chat: null }, files = {};
+  var st = { k: MY[0] && MY[0].k, date: new Date().toISOString().slice(0, 10), q: '' }, files = {};
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var S = (function () { try { return JSON.parse(localStorage.getItem('uf_shared') || '{}'); } catch (e) { return {}; } })();
-  ['lectures', 'ann', 'tasks', 'log', 'chats'].forEach(function (k) { S[k] = S[k] || []; }); S.att = S.att || {}; S.gr = S.gr || {};
+  ['lectures', 'ann', 'tasks', 'log'].forEach(function (k) { S[k] = S[k] || []; }); S.att = S.att || {}; S.gr = S.gr || {};
   function save() { try { localStorage.setItem('uf_shared', JSON.stringify(S)); } catch (e) { alert('تعذّر الحفظ: ' + e.message); } }
   var own = function (k) { return MY.some(function (c) { return c.k === k; }); }; // فحص الملكية قبل أي كتابة
   var cn = function (k) { return (MY.filter(function (c) { return c.k === k; })[0] || {}).n || k; };
@@ -45,13 +45,14 @@
       var avg = ps.length ? Math.round(ps.reduce(function (a, b) { return a + b; }, 0) / ps.length) + '%' : 'لا سجل بعد';
       var stat = function (t, v, h, c, ic) { return '<a class="stat" href="#/' + h + '"><div class="row"><span class="ico" style="background:' + c + '"><svg><use href="#' + ic + '"/></svg></span>' + t + '</div><div class="big">' + v + '</div></a>'; };
       return '<h1>' + GREET + '، ' + (FEMALE ? 'دكتورة ' : 'دكتور ') + esc(DN) + ' 👋</h1><p class="meta">الأمن السيبراني · المستوى الثاني · الفصل الثاني ' + (MY.some(function (c) { return !R(c.k).length; }) ? '<span class="demo-badge">بعض المقررات بلا كشف طلاب بعد</span>' : '') + '</p>' +
+        '<section class="hero"><div class="hi"><svg><use href="#cap"/></svg></div><div><h2>مرحبًا بك في UniFlow</h2><p>مقرراتك وطلابك وجدولك الأكاديمي — كل ما تحتاجه لإدارة العملية التعليمية في مكان واحد</p></div></section>' +
         '<section class="stats">' + stat('المقررات', MY.length, 'courses', '#f59e2b', 'book') + stat('الطلاب', Object.keys(MY.reduce(function (o, c) { R(c.k).forEach(function (x) { o[x.id] = 1; }); return o; }, {})).length, 'students', '#8b5cf6', 'users') + stat('محاضرات الأسبوع', wk, 'schedule', '#1d6be0', 'cal') + stat('واجبات واختبارات', ts.length, 'tasks', '#22a559', 'clock') + '</section>' +
         '<section class="cols"><div class="col-stack"><div class="panel"><div class="ph"><h3>المحاضرة القادمة</h3><a href="#/schedule">الجدول</a></div>' + (nx ? '<div class="ev"><b>' + nx.c.n + '</b><span>' + DAYS[nx.s[0]] + ' ' + nx.s[1] + ' - ' + nx.s[2] + '</span><span>' + nx.c.room + '</span></div>' : '<p class="empty">—</p>') + '</div><div class="panel"><div class="ph"><h3>ملخص الحضور</h3><a href="#/attendance">تسجيل</a></div><p>متوسط الحضور المسجّل: <b>' + avg + '</b></p></div></div>' +
         '<div class="panel"><div class="ph"><h3>أحدث الإعلانات والأنشطة</h3></div>' + (anns.slice(-3).reverse().map(function (a) { return '<div class="nit"><p>' + esc(a.t) + '<small>' + esc(a.cn) + '</small></p><time>' + tm(a.ts) + '</time></div>'; }).join('') || '<p class="empty">لا إعلانات بعد</p>') +
         S.log.filter(mine).slice(-3).reverse().map(function (l) { return '<div class="nit"><p>' + esc(l.t) + '</p><time>' + tm(l.ts) + '</time></div>'; }).join('') + '</div></section>';
     },
     more: function () {
-      var L = [['courses', 'book', 'مقرراتي'], ['schedule', 'cal', 'الجدول'], ['lectures', 'file', 'المحاضرات'], ['students', 'users', 'الطلاب'], ['attendance', 'check', 'الحضور'], ['tasks', 'clock', 'الواجبات والاختبارات'], ['grades', 'grade', 'الدرجات'], ['announcements', 'mega', 'الإعلانات'], ['assistant', 'bot', 'المساعد الذكي AI']];
+      var L = [['courses', 'book', 'مقرراتي'], ['schedule', 'cal', 'الجدول'], ['lectures', 'file', 'المحاضرات'], ['students', 'users', 'الطلاب'], ['attendance', 'check', 'الحضور'], ['tasks', 'clock', 'الواجبات والاختبارات'], ['grades', 'grade', 'الدرجات'], ['announcements', 'mega', 'الإعلانات']];
       return hd('لوحة التحكم') + '<div class="more-grid">' + L.map(function (x) { return '<a class="more-it" href="#/' + x[0] + '"><span class="ico"><svg><use href="#' + x[1] + '"/></svg></span>' + x[2] + '</a>'; }).join('') + '</div><div class="panel" style="margin-top:14px"><a class="more-it out" href="#" data-act="logout2"><span class="ico"><svg><use href="#arr"/></svg></span>تسجيل الخروج</a></div>';
     },
     courses: function () {
@@ -86,27 +87,14 @@
     announcements: function () {
       var L = S.ann.filter(function (a) { return own(a.k); });
       return hd('الإعلانات') + '<div class="panel cd"><div class="fm">' + sel('k') + '<input data-f="at" placeholder="نص الإعلان أو التنبيه"></div><button class="btn-p" data-act="addAnn">نشر</button></div><div class="panel">' + (L.slice().reverse().map(function (a) { return '<div class="nit"><p>' + esc(a.t) + '<small>' + cn(a.k) + '</small></p><time>' + tm(a.ts) + '</time> <button class="btn-d" data-act="delAnn" data-id="' + a.id + '">حذف</button></div>'; }).join('') || '<p class="empty">لا إعلانات</p>') + '</div>';
-    },
-    assistant: function () {
-      var c = cur();
-      var T = ['لخّص محاضرة', 'اشرح موضوعاً', 'أسئلة اختيار من متعدد', 'أسئلة صح وخطأ', 'اختبار قصير', 'واجب من المحاضرة', 'استخرج المصطلحات'];
-      return hd('المساعد الأكاديمي AI') + '<div id="aiStat" class="warn">جارٍ فحص اتصال النموذج…</div><div class="seg" style="margin-bottom:8px"><button data-act="newChat">محادثة جديدة</button>' + S.chats.map(function (x) { return '<button data-act="openChat" data-id="' + x.id + '" class="' + (x.id === c.id ? 'on' : '') + '">' + esc(x.title) + '</button>'; }).join('') + '</div><div class="seg" style="margin-bottom:8px">' + T.map(function (t) { return '<button data-act="tpl" data-t="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
-        '<div class="panel chat" id="chat">' + (c.msgs.map(function (m) { return '<div class="msg ' + m.r + '">' + esc(m.c) + '</div>'; }).join('') || '<p class="empty">ابدأ المحادثة. إرفاق المحاضرات غير مفعّل حتى يتوفر نموذج يدعمه.</p>') + '</div><div class="fm" style="margin-top:8px"><textarea data-f="ai" rows="2" placeholder="اكتب رسالتك…"></textarea><button class="btn-p" data-act="send" id="sendBtn">إرسال</button></div>';
     }
   };
-  function cur() { var c = S.chats.filter(function (x) { return x.id === st.chat; })[0] || S.chats[S.chats.length - 1]; if (!c) { c = { id: 'c' + Date.now(), title: 'محادثة جديدة', msgs: [] }; S.chats.push(c); } st.chat = c.id; return c; }
   function render() {
     var r = (location.hash.replace('#/', '') || 'home').split('?')[0]; if (!V[r]) r = 'home';
     document.querySelectorAll('aside nav a[href^="#/"],.bn a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#/' + r); });
     view.innerHTML = MY.length ? V[r]() : empty();
-    if (r === 'assistant') { var el = $('#aiStat'); window.DoctorAI.health().then(function (j) { el.className = 'panel'; el.textContent = 'متصل بالنموذج: ' + (j.model || 'غير مسمّى'); }).catch(function (e) { el.textContent = 'النموذج غير متصل (' + e.message + '). لا يوجد Backend لـ /api/ai في هذا المشروع، ولن تُعرض أي ردود وهمية.'; }); var ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight; }
   }
   function push(a) { S.log.push({ k: a.k, t: a.t, ts: Date.now() }); }
-  function ask(text, task) {
-    var c = cur(); if (!text.trim()) return; c.msgs.push({ r: 'u', c: text }); if (c.title === 'محادثة جديدة') c.title = text.slice(0, 18); save(); render();
-    var b = $('#sendBtn'); if (b) { b.disabled = true; b.textContent = '…جارٍ التفكير'; }
-    window.DoctorAI.send(c.msgs.filter(function (m) { return m.r !== 'e'; }).map(function (m) { return { role: m.r === 'u' ? 'user' : 'assistant', content: m.c }; }), task).then(function (rep) { c.msgs.push({ r: 'b', c: rep }); }).catch(function (e) { c.msgs.push({ r: 'e', c: 'فشل الطلب: ' + e.message }); }).then(function () { save(); render(); });
-  }
   document.addEventListener('change', function (e) { var f = e.target.dataset.f, g = e.target.dataset.g; if (f === 'k') { st.k = e.target.value; render(); } else if (f === 'date') { st.date = e.target.value; render(); } else if (g && own(st.k)) { var d = (S.gr[st.k] = S.gr[st.k] || {}), o = (d[e.target.dataset.id] = d[e.target.dataset.id] || {}), val = e.target.value; if (g === 'n') o.n = val; else if (val === '') delete o[g]; else o[g] = Math.max(0, Math.min(+val, sc(st.k)[g])); } });
   document.addEventListener('input', function (e) { if (e.target.dataset.f === 'q') { st.q = e.target.value; var p = e.target.selectionStart; render(); var i = $('[data-f=q]'); i.focus(); i.setSelectionRange(p, p); } });
   document.addEventListener('click', function (e) {
@@ -125,10 +113,6 @@
     else if (a === 'addAnn') { if (!v('at')) return; S.ann.push({ id: 'a' + Date.now(), k: st.k, t: v('at'), cn: cn(st.k), dr: u.name, ts: Date.now() }); }
     else if (a === 'delAnn') { S.ann = S.ann.filter(function (x) { return !(x.id === id && own(x.k)); }); }
     else if (a === 'csv') { var csv = '\ufeffالاسم,الرقم,الحضور,الدرجة\n' + R(st.k).map(function (s) { return [s.n, s.id, attPct(st.k, s.id) === null ? '' : attPct(st.k, s.id) + '%', total(st.k, s.id) === null ? '' : total(st.k, s.id)].join(','); }).join('\n'); var an = document.createElement('a'); an.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); an.download = 'students-' + st.k + '.csv'; an.click(); return; }
-    else if (a === 'newChat') { st.chat = null; S.chats.push({ id: 'c' + Date.now(), title: 'محادثة جديدة', msgs: [] }); st.chat = S.chats[S.chats.length - 1].id; }
-    else if (a === 'openChat') { st.chat = id; }
-    else if (a === 'tpl') { $('[data-f=ai]').value = b.dataset.t + ': '; $('[data-f=ai]').focus(); return; }
-    else if (a === 'send') { var tx = v('ai'); ask(tx, null); return; }
     save(); render();
   });
   window.addEventListener('hashchange', render);
