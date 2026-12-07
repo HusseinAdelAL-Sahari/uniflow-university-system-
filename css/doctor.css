@@ -39,34 +39,62 @@ html{direction:rtl}
 @media (min-width:901px){.more-grid{grid-template-columns:repeat(3,1fr)}}
 
 
-/* UniFlow doctor portal — restrained ownership footer */
-.doctor-footer{
+
+
+/* UniFlow doctor portal — matching student footer layout */
+main{
+  box-sizing:border-box;
+  min-height:100vh;
   display:flex;
-  align-items:center;
-  justify-content:center;
+  flex-direction:column;
+}
+#view{flex:1 0 auto;min-width:0}
+.doctor-footer{
+  box-sizing:border-box;
+  width:100%;
+  margin:auto 0 0;
+  padding:16px 4px 8px;
+  display:flex;
   flex-wrap:wrap;
-  gap:6px 18px;
-  margin:24px 0 0;
-  padding:14px 10px 8px;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 20px;
+  border:0;
   border-top:1px solid var(--line,rgba(148,163,184,.2));
-  color:var(--muted,#64748b);
+  border-radius:0;
   background:transparent;
+  box-shadow:none;
+  color:var(--muted,#64748b);
+  text-align:start;
   font-size:12px;
   line-height:1.7;
-  text-align:center;
 }
-.doctor-footer strong{
-  color:var(--ink,#334155);
-  font-weight:700;
-  letter-spacing:.01em;
+.doctor-footer>span{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:6px;
 }
+.doctor-footer .footer-rights{order:1}
+.doctor-footer .footer-credit{order:2}
+.doctor-footer strong{color:var(--ink,#334155);font-weight:700;letter-spacing:.01em}
 @media(max-width:900px){
+  main{min-height:calc(100vh - 68px)}
   .doctor-footer{
-    margin-top:20px;
-    padding:12px 8px calc(100px + env(safe-area-inset-bottom,0px));
-    gap:4px 12px;
+    margin-top:auto;
+    padding:14px 2px calc(108px + env(safe-area-inset-bottom,0px));
+    justify-content:center;
+    gap:5px 16px;
   }
 }
 @media(max-width:520px){
-  .doctor-footer{font-size:11px;gap:3px 8px}
+  .doctor-footer{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    font-size:11px;
+    gap:3px;
+  }
+  .doctor-footer>span{justify-content:center}
 }
