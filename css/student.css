@@ -259,34 +259,66 @@ html[data-time="night"] .hero>.wx,[data-theme="dark"] .hero>.wx{background:rgba(
 
 
 
-/* UniFlow — quiet, integrated ownership footer */
+
+
+/* UniFlow student portal — bottom-aligned, balanced footer */
+main{
+  box-sizing:border-box;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
 main>.hexora-footer{
+  box-sizing:border-box;
   width:100%;
-  margin:26px 0 0;
-  padding:14px 8px 4px;
+  margin:auto 0 0;
+  padding:16px 4px 8px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  justify-content:center;
-  gap:5px 16px;
+  justify-content:space-between;
+  gap:8px 20px;
   border:0;
   border-top:1px solid var(--line);
   border-radius:0;
   background:transparent;
   box-shadow:none;
   color:var(--muted);
-  text-align:center;
+  text-align:start;
   font-size:12px;
   line-height:1.7;
 }
-.hexora-footer p{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:0}
-.hexora-footer p+p{padding-inline-start:16px;border-inline-start:1px solid var(--line)}
-.hexora-footer strong{color:var(--ink);font-weight:700;letter-spacing:.01em}
+main>.hexora-footer p{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+}
+main>.hexora-footer .footer-rights{order:1}
+main>.hexora-footer .footer-credit{order:2}
+main>.hexora-footer strong{
+  color:var(--ink);
+  font-weight:700;
+  letter-spacing:.01em;
+}
 @media(max-width:900px){
- main>.hexora-footer{margin-top:22px;padding:12px 6px calc(92px + env(safe-area-inset-bottom,0px));gap:4px 12px}
- .hexora-footer p+p{padding-inline-start:12px}
+  main{min-height:calc(100vh - 68px)}
+  main>.hexora-footer{
+    margin-top:auto;
+    padding:14px 2px calc(88px + env(safe-area-inset-bottom,0px));
+    justify-content:center;
+    gap:5px 16px;
+  }
 }
 @media(max-width:520px){
- main>.hexora-footer{font-size:11px;gap:3px 8px}
- main>.hexora-footer p+p{padding:0;border:0}
+  main>.hexora-footer{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    font-size:11px;
+    gap:3px;
+  }
+  main>.hexora-footer p{justify-content:center}
 }
