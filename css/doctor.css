@@ -98,3 +98,13 @@ main{
   }
   .doctor-footer>span{justify-content:center}
 }
+
+
+/* Doctor home banner — visual language shared with student portal */
+.hero{border-radius:16px;overflow:hidden;min-height:110px;margin:0 0 16px;padding:22px 28px;display:flex;align-items:center;gap:16px;background:linear-gradient(270deg,#e9f2ffe7 40%,rgba(233,242,255,.24) 78%),url("../images/campus-day.webp.webp") left center/cover,url("../images/campus.webp.webp")}
+.hi{width:48px;height:48px;flex:none;border-radius:50%;background:var(--muted);color:#fff;display:grid;place-items:center}
+.hi svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
+.hero h2{margin:0;font-size:21px;font-weight:800;color:var(--ink)}
+.hero p{margin:4px 0 0;color:var(--ink);font-size:14.5px}
+[data-theme="dark"] .hero{background:linear-gradient(270deg,#131f3ddc 40%,rgba(233,242,255,.2) 78%),url("../images/campus.webp.webp") left center/cover,var(--ink)}
+@media(max-width:900px){.hero{padding:18px}.hero p{display:none}}
