@@ -52,8 +52,8 @@
         S.log.filter(mine).slice(-3).reverse().map(function (l) { return '<div class="nit"><p>' + esc(l.t) + '</p><time>' + tm(l.ts) + '</time></div>'; }).join('') + '</div></section>';
     },
     more: function () {
-      var L = [['courses', 'book', 'مقرراتي'], ['schedule', 'cal', 'الجدول'], ['lectures', 'file', 'المحاضرات'], ['students', 'users', 'الطلاب'], ['attendance', 'check', 'الحضور'], ['tasks', 'clock', 'الواجبات والاختبارات'], ['grades', 'grade', 'الدرجات'], ['announcements', 'mega', 'الإعلانات']];
-      return hd('لوحة التحكم') + '<div class="more-grid">' + L.map(function (x) { return '<a class="more-it" href="#/' + x[0] + '"><span class="ico"><svg><use href="#' + x[1] + '"/></svg></span>' + x[2] + '</a>'; }).join('') + '</div><div class="panel" style="margin-top:14px"><a class="more-it out" href="#" data-act="logout2"><span class="ico"><svg><use href="#arr"/></svg></span>تسجيل الخروج</a></div>';
+      var L = [['courses', 'book', 'مقرراتي'], ['students', 'users', 'الطلاب'], ['attendance', 'check', 'الحضور'], ['grades', 'grade', 'الدرجات'], ['schedule', 'cal', 'الجدول'], ['lectures', 'file', 'المحاضرات'], ['tasks', 'clock', 'الواجبات والاختبارات'], ['announcements', 'mega', 'الإعلانات']];
+      return hd('المزيد') + '<div class="more-grid">' + L.map(function (x) { return '<a class="more-it" href="#/' + x[0] + '"><span class="ico"><svg><use href="#' + x[1] + '"/></svg></span>' + x[2] + '</a>'; }).join('') + '</div><div class="panel" style="margin-top:14px"><a class="more-it out" href="#" data-act="logout2"><span class="ico"><svg><use href="#arr"/></svg></span>تسجيل الخروج</a></div>';
     },
     courses: function () {
       return hd('مقرراتي') + '<div class="gr">' + MY.map(function (c) { return '<div class="panel cd"><h3>' + c.n + ' <span class="ty-chip' + (c.ty === 'عملي' ? ' lab' : '') + '">' + c.ty + '</span></h3><p>المستوى الثاني · الشعبة: غير محددة في البيانات</p><p>عدد الطلاب: ' + R(c.k).length + (R(c.k).length ? '' : ' — لم يُرفع كشف الطلاب بعد') + '</p><p>' + c.room + ' · ' + c.slots.map(function (s) { return DAYS[s[0]] + ' ' + s[1] + '-' + s[2]; }).join('، ') + '</p></div>'; }).join('') + '</div>';
