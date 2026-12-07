@@ -41,7 +41,7 @@ html{direction:rtl}
 
 
 
-/* UniFlow doctor portal — matching student footer layout */
+/* UniFlow doctor portal — compact footer above mobile navigation */
 main{
   box-sizing:border-box;
   min-height:100vh;
@@ -80,10 +80,18 @@ main{
 .doctor-footer .footer-credit{order:2}
 .doctor-footer strong{color:var(--ink,#334155);font-weight:700;letter-spacing:.01em}
 @media(max-width:900px){
-  main{min-height:calc(100vh - 68px)}
+  main{
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100dvh;
+    padding-bottom:96px;
+  }
+  #view{flex:1 0 auto;min-width:0}
   .doctor-footer{
     margin-top:auto;
-    padding:14px 2px calc(108px + env(safe-area-inset-bottom,0px));
+    padding:14px 2px 12px;
     justify-content:center;
     gap:5px 16px;
   }
