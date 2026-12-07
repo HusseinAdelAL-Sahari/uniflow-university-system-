@@ -1,64 +1,74 @@
-# UniFlow – نظام إدارة الجامعات
+# UniFlow — University Student Experience Platform
 
-UniFlow هو نموذج أولي لنظام إدارة جامعي يعمل عبر الويب، يهدف إلى توفير تجربة رقمية حديثة ومنظمة لطلاب الجامعات.
+**UniFlow** is a front-end university platform prototype focused on presenting common student-facing academic information and services through a clear, responsive web interface.
 
-يركز المشروع حاليًا على **بوابة الطالب (Student Portal)**، ويتم تطويره كمشروع تعليمي باستخدام تقنيات تطوير الواجهات الأمامية (Front-End).
+**UniFlow** نموذج أولي لمنصة جامعية تعمل عبر الويب، يركز على عرض المعلومات والخدمات الأكاديمية الموجهة للطالب من خلال واجهة واضحة ومتجاوبة.
 
-## ✨ المميزات الحالية
+---
 
-- واجهة تسجيل دخول للطلاب لأغراض العرض والتجربة.
-- لوحة تحكم خاصة بالطالب.
-- تصميم منظم لعرض المعلومات والخدمات الجامعية.
-- تصميم متجاوب يتناسب مع مختلف أحجام الشاشات.
+## Current scope | النطاق الحالي
 
-> **ملاحظة:** المشروع لا يزال قيد التطوير. الإصدار الحالي يركز على واجهة الطالب فقط، ولا يتضمن بوابات الدكاترة والإدارة أو خدمات الخادم الخلفية (Backend) أو الربط بقواعد البيانات.
+- Student-facing pages and dashboard.
+- Interface components for displaying academic information and university services.
+- Front-end navigation and interactive views built with browser technologies.
+- A prototype interface intended for demonstration and iterative development.
 
-## 🛠️ التقنيات المستخدمة
+- صفحات وواجهة مخصصة للطالب.
+- مكونات لعرض المعلومات الأكاديمية والخدمات الجامعية.
+- تنقل وتفاعلات أمامية باستخدام تقنيات الويب.
+- واجهة نموذجية للعرض والتطوير التدريجي.
+
+> **Prototype notice:** This repository contains a front-end prototype. It does not currently provide a production backend, server-side authentication, or a connected university database. Do not use real student records or personal passwords when testing it.
+
+> **تنبيه:** يحتوي هذا المستودع على نموذج أولي للواجهة الأمامية، ولا يوفر حاليًا خادمًا خلفيًا جاهزًا للإنتاج أو مصادقة حقيقية من جهة الخادم أو قاعدة بيانات جامعية متصلة. لا تستخدم بيانات طلاب حقيقية أو كلمات مرور شخصية أثناء التجربة.
+
+## Technologies | التقنيات المستخدمة
 
 - HTML5
 - CSS3
 - JavaScript
 
-## 📁 هيكل المشروع
+## Run locally | التشغيل محليًا
+
+1. Clone or download this repository.
+2. Open the project folder.
+3. Open `index.html` or the relevant HTML page in a modern browser.
+
+No build step is required for the current front-end prototype.
+
+1. استنسخ المستودع أو نزّله.
+2. افتح مجلد المشروع.
+3. افتح ملف `index.html` أو صفحة HTML المطلوبة باستخدام متصفح حديث.
+
+لا يحتاج النموذج الحالي إلى خطوة بناء مسبقة.
+
+## Repository structure | هيكل المستودع
 
 ```text
-UniFlow/
-├── css/
-├── font/
-├── images/
-├── js/
-├── index.html
-└── student.html
+css/
+font/
+images/
+js/
+index.html
+student.html
 ```
 
-## 🚀 تشغيل المشروع محليًا
+## Development goals | أهداف التطوير
 
-1. تحميل المشروع أو استنساخ المستودع (Clone).
-2. فتح مجلد المشروع.
-3. فتح ملف `index.html` باستخدام متصفح الويب.
+- Build a clear and accessible student-facing experience.
+- Practice front-end development and interface organization.
+- Establish a foundation for future functionality, subject to further design and implementation.
 
-لا يحتاج الإصدار الحالي إلى أدوات بناء أو إعدادات إضافية للتشغيل.
+- بناء تجربة واضحة وسهلة الاستخدام للطالب.
+- تطوير المهارات العملية في برمجة الواجهات وتنظيم مكوناتها.
+- تأسيس قاعدة يمكن البناء عليها مستقبلًا بعد استكمال التصميم والتنفيذ.
 
-## 🔐 ملاحظات أمنية
+## Project status | حالة المشروع
 
-هذا الإصدار عبارة عن نموذج تجريبي يعتمد على الواجهة الأمامية فقط، ولا يوفر نظام مصادقة حقيقيًا أو حماية أمنية من جهة الخادم.
+**Prototype / In development — نموذج أولي وقيد التطوير**
 
-لذلك، يُرجى عدم استخدام بيانات الطلاب الحقيقية أو كلمات المرور الشخصية أثناء تجربة النظام.
+## Developer
 
-## 🎯 أهداف المشروع
-
-- تطوير المهارات العملية في برمجة واجهات الويب الأمامية.
-- بناء بوابة طلابية واضحة وسهلة الاستخدام.
-- إنشاء أساس لمنصة متكاملة لإدارة الجامعات مستقبلًا.
-- تحسين المشروع وتطويره تدريجيًا من خلال الاختبار وإضافة المميزات.
-
-## 📌 حالة المشروع
-
-**قيد التطوير (In Development)**
-
-يركز العمل حاليًا على تطوير واجهة الطالب، مع إمكانية إضافة المزيد من الأنظمة والخدمات والوظائف الخلفية في الإصدارات المستقبلية.
-
-## 👨‍💻 Developer
-
-**Hussein Adel Al-Sahari**  
+**Hussein Adel**  
 Software Engineering Enthusiast & Cybersecurity Student
+
