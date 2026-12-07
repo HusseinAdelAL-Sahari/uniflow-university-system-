@@ -261,7 +261,7 @@ html[data-time="night"] .hero>.wx,[data-theme="dark"] .hero>.wx{background:rgba(
 
 
 
-/* UniFlow student portal — bottom-aligned, balanced footer */
+/* UniFlow student portal — compact footer that stays above mobile navigation */
 main{
   box-sizing:border-box;
   min-height:100vh;
@@ -280,7 +280,6 @@ main>.hexora-footer{
   gap:8px 20px;
   border:0;
   border-top:1px solid var(--line);
-  border-radius:0;
   background:transparent;
   box-shadow:none;
   color:var(--muted);
@@ -298,16 +297,19 @@ main>.hexora-footer p{
 }
 main>.hexora-footer .footer-rights{order:1}
 main>.hexora-footer .footer-credit{order:2}
-main>.hexora-footer strong{
-  color:var(--ink);
-  font-weight:700;
-  letter-spacing:.01em;
-}
+main>.hexora-footer strong{color:var(--ink);font-weight:700;letter-spacing:.01em}
 @media(max-width:900px){
-  main{min-height:calc(100vh - 68px)}
+  main{
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100dvh;
+    padding-bottom:90px;
+  }
   main>.hexora-footer{
     margin-top:auto;
-    padding:14px 2px calc(88px + env(safe-area-inset-bottom,0px));
+    padding:14px 2px 12px;
     justify-content:center;
     gap:5px 16px;
   }
