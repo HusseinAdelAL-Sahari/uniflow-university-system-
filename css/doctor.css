@@ -41,9 +41,15 @@ html{direction:rtl}
 
 
 
-/* UniFlow — understated, responsive ownership signature */
-main{min-height:0;display:block}
-#view{min-width:0}
+/* Doctor portal layout: natural sticky footer + spacious responsive More menu */
+main{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+}
+#view{flex:1 0 auto;min-width:0}
 .doctor-footer{
   box-sizing:border-box;width:100%;max-width:100%;
   margin:20px 0 0;padding:8px 8px 10px;
@@ -57,10 +63,55 @@ main{min-height:0;display:block}
   gap:5px;margin:0;max-width:100%
 }
 .doctor-footer strong{color:var(--ink,#334155);font-weight:700;letter-spacing:0}
-@media(max-width:900px){main{padding-bottom:96px}}
-@media(max-width:520px){
+.more-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:16px;
+}
+.more-it{
+  box-sizing:border-box;
+  min-width:0;
+  min-height:68px;
+  display:flex;align-items:center;gap:13px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;font-size:14px;line-height:1.5;
+  box-shadow:var(--shadow);
+  transition:transform .16s ease, border-color .16s ease;
+}
+.more-it:active{transform:scale(.985)}
+.more-it .ico{
+  width:40px;height:40px;flex:0 0 40px;
+  display:grid;place-items:center;
+  border-radius:11px;background:#e4eeff;color:#1d4ed8;
+}
+.more-it .ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.more-it.out{
+  width:100%;min-height:54px;margin-top:16px;padding:10px 16px;
+  border:1px solid rgba(224,54,79,.16);
+  background:transparent;box-shadow:none;
+}
+.more-it.out .ico{background:#fde8ec;color:#e0364f}
+@media(max-width:1100px){
+  .more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:900px){
+  main{min-height:calc(100dvh - 72px);padding-bottom:96px}
+  .more-grid{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:14px}
+  .more-it{min-height:62px;padding:12px 14px;gap:12px;font-size:14px}
+  .more-it .ico{width:38px;height:38px;flex-basis:38px}
   .doctor-footer{margin-top:18px;padding:7px 10px 10px;font-size:10px;gap:2px}
   .doctor-footer>span{gap:4px}
+}
+@media(max-width:520px){
+  .more-grid{gap:10px}
+  .more-it{min-height:60px;border-radius:12px}
+  .more-it.out{margin-top:14px}
 }
 
 
