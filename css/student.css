@@ -258,29 +258,35 @@ html[data-time="night"] .hero>.wx,[data-theme="dark"] .hero>.wx{background:rgba(
 @media print{aside,.top,.bn,.btn-s,.chips{display:none!important}.app{display:block}}
 
 
-/* HEXORA Technology — platform ownership footer */
-.hexora-footer{
-  width:min(100% - 32px,1120px);
-  margin:22px auto 18px;
-  padding:14px 18px;
+
+/* UniFlow — quiet, integrated ownership footer */
+main>.hexora-footer{
+  width:100%;
+  margin:26px 0 0;
+  padding:14px 8px 4px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:center;
-  gap:7px 22px;
-  border:1px solid rgba(148,163,184,.18);
-  border-radius:14px;
-  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(239,246,255,.82));
-  box-shadow:0 8px 24px rgba(15,35,75,.06);
-  color:#64748b;
+  gap:5px 16px;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--muted);
   text-align:center;
-  font-size:.82rem;
+  font-size:12px;
   line-height:1.7;
 }
-.hexora-footer p{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:0}
-.hexora-footer p+p{padding-inline-start:18px;border-inline-start:1px solid rgba(100,116,139,.22)}
-.hexora-footer strong{color:#1749a5;font-weight:800;letter-spacing:.015em}
+.hexora-footer p{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:0}
+.hexora-footer p+p{padding-inline-start:16px;border-inline-start:1px solid var(--line)}
+.hexora-footer strong{color:var(--ink);font-weight:700;letter-spacing:.01em}
+@media(max-width:900px){
+ main>.hexora-footer{margin-top:22px;padding:12px 6px calc(92px + env(safe-area-inset-bottom,0px));gap:4px 12px}
+ .hexora-footer p+p{padding-inline-start:12px}
+}
 @media(max-width:520px){
-  .hexora-footer{width:calc(100% - 24px);padding:12px;gap:5px}
-  .hexora-footer p+p{padding:0;border:0}
+ main>.hexora-footer{font-size:11px;gap:3px 8px}
+ main>.hexora-footer p+p{padding:0;border:0}
 }
